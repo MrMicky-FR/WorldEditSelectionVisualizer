@@ -3,12 +3,14 @@ package fr.mrmicky.worldeditselectionvisualizer.selection;
 import com.sk89q.worldedit.EmptyClipboardException;
 import com.sk89q.worldedit.IncompleteRegionException;
 import com.sk89q.worldedit.LocalSession;
+import com.sk89q.worldedit.WorldEditException;
 import com.sk89q.worldedit.bukkit.WorldEditPlugin;
 import com.sk89q.worldedit.extent.clipboard.Clipboard;
 import com.sk89q.worldedit.math.transform.Transform;
 import com.sk89q.worldedit.regions.*;
 import com.sk89q.worldedit.session.ClipboardHolder;
 import com.sk89q.worldedit.world.World;
+import com.sk89q.worldedit.world.WorldUnloadedException;
 import fr.mrmicky.worldeditselectionvisualizer.WorldEditSelectionVisualizer;
 import fr.mrmicky.worldeditselectionvisualizer.compat.RegionAdapter;
 import fr.mrmicky.worldeditselectionvisualizer.compat.ScheduledTask;
@@ -200,27 +202,31 @@ public class SelectionManager implements Runnable {
     }
 
     private @Nullable Region getSelectedRegion(LocalSession session, Player player) {
-        World selectionWorld = session.getSelectionWorld();
-
-        if (selectionWorld == null) {
-            return null;
-        }
-
-        if (!selectionWorld.getName().equals(player.getWorld().getName())) {
-            return null;
-        }
-
-        RegionSelector selector = session.getRegionSelector(selectionWorld);
-
-        if (!selector.isDefined()) {
-            return null;
-        }
-
         try {
-            return selector.getRegion();
-        } catch (IncompleteRegionException e) {
-            this.plugin.getLogger().warning("Region still incomplete from " + selector.getClass().getName());
-            return null;
+            World selectionWorld = session.getSelectionWorld();
+
+            if (selectionWorld == null) {
+                return null;
+            }
+
+            if (!selectionWorld.getName().equals(player.getWorld().getName())) {
+                return null;
+            }
+
+            RegionSelector selector = session.getRegionSelector(selectionWorld);
+
+            if (!selector.isDefined()) {
+                return null;
+            }
+
+            try {
+                return selector.getRegion();
+            } catch (IncompleteRegionException e) {
+                this.plugin.getLogger().warning("Region still incomplete from " + selector.getClass().getName());
+                return null;
+            }
+        } catch (Exception error) {
+            return null; // ignore, probably world is unloaded
         }
     }
 
