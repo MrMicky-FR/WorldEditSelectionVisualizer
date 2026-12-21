@@ -200,27 +200,31 @@ public class SelectionManager implements Runnable {
     }
 
     private @Nullable Region getSelectedRegion(LocalSession session, Player player) {
-        World selectionWorld = session.getSelectionWorld();
-
-        if (selectionWorld == null) {
-            return null;
-        }
-
-        if (!selectionWorld.getName().equals(player.getWorld().getName())) {
-            return null;
-        }
-
-        RegionSelector selector = session.getRegionSelector(selectionWorld);
-
-        if (!selector.isDefined()) {
-            return null;
-        }
-
         try {
-            return selector.getRegion();
-        } catch (IncompleteRegionException e) {
-            this.plugin.getLogger().warning("Region still incomplete from " + selector.getClass().getName());
-            return null;
+            World selectionWorld = session.getSelectionWorld();
+
+            if (selectionWorld == null) {
+                return null;
+            }
+
+            if (!selectionWorld.getName().equals(player.getWorld().getName())) {
+                return null;
+            }
+
+            RegionSelector selector = session.getRegionSelector(selectionWorld);
+
+            if (!selector.isDefined()) {
+                return null;
+            }
+
+            try {
+                return selector.getRegion();
+            } catch (IncompleteRegionException e) {
+                this.plugin.getLogger().warning("Region still incomplete from " + selector.getClass().getName());
+                return null;
+            }
+        } catch (Exception error) {
+            return null; // ignore, probably world is unloaded
         }
     }
 
