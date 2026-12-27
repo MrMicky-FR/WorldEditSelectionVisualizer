@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @NullMarked
+@SuppressWarnings("removal") // Compatibility with WorldEdit 7.2.x
 public final class RegionTransforms7 {
 
     private RegionTransforms7() {

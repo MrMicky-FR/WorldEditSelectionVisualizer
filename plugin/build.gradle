@@ -12,7 +12,7 @@ dependencies {
     implementation project(':worldeditselectionvisualizer-compatibility-v6')
     implementation project(':worldeditselectionvisualizer-compatibility-v7')
     implementation 'fr.mrmicky:fastparticles:2.0.2'
-    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.4.0'
+    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.3.19'
     compileOnly 'me.clip:placeholderapi:2.11.6'
 
     testImplementation 'net.md-5:bungeecord-chat:1.20-R0.2'

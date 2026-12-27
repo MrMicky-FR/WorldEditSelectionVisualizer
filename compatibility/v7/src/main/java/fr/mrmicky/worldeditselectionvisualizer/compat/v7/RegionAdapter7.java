@@ -15,6 +15,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @NullMarked
+@SuppressWarnings("removal") // Compatibility with WorldEdit 7.2.x
 public class RegionAdapter7 implements RegionAdapter {
 
     private final Region region;

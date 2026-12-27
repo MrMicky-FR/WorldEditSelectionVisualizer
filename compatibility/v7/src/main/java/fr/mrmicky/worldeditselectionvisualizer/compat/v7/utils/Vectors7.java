@@ -6,6 +6,7 @@ import fr.mrmicky.worldeditselectionvisualizer.math.Vector3d;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
+@SuppressWarnings("removal") // Compatibility with WorldEdit 7.2.x
 public final class Vectors7 {
 
     private Vectors7() {
