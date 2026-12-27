@@ -29,6 +29,8 @@ import java.util.Map;
 @NullMarked
 public class SelectionManager implements Runnable {
 
+    private static final boolean HAS_WORLD_IS_VALID = hasWorldIsValid(); // Introduced in WorldEdit 7.3.17
+
     private final Map<Class<? extends Region>, ShapeProcessor<?>> shapeProcessors = new HashMap<>(8);
 
     private final WorldEditSelectionVisualizer plugin;
@@ -202,7 +204,7 @@ public class SelectionManager implements Runnable {
     private @Nullable Region getSelectedRegion(LocalSession session, Player player) {
         World selectionWorld = session.getSelectionWorld();
 
-        if (selectionWorld == null) {
+        if (selectionWorld == null || (HAS_WORLD_IS_VALID && !selectionWorld.isValid())) {
             return null;
         }
 
@@ -238,6 +240,15 @@ public class SelectionManager implements Runnable {
                 : new ClipboardChangeEvent(player, region);
 
         this.plugin.getServer().getPluginManager().callEvent(event);
+    }
+
+    private static boolean hasWorldIsValid() {
+        try {
+            World.class.getMethod("isValid");
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
     }
 
     private static final class ResolvedRegion {
