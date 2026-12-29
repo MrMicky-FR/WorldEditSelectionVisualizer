@@ -52,7 +52,7 @@ public final class RegionTransforms7 {
 
     private static Region handle(EllipsoidRegion region, Transform transform, Vector3 origin) {
         Vector3 center = originTransform(transform, origin, region.getCenter());
-        Vector3 radius = transform.apply(region.getRadius());
+        Vector3 radius = transform.apply(region.getRadius()).abs();
 
         return new EllipsoidRegion(region.getWorld(), center.toBlockPoint(), radius);
     }
@@ -60,7 +60,7 @@ public final class RegionTransforms7 {
     private static Region handle(CylinderRegion region, Transform transform, Vector3 origin) {
         Vector3 center = originTransform(transform, origin, region.getCenter());
         double radiusY = (region.getHeight() - 1) / 2.0;
-        Vector3 radius = transform.apply(region.getRadius().toVector3(radiusY));
+        Vector3 radius = transform.apply(region.getRadius().toVector3(radiusY)).abs();
         Vector2 newRadius = radius.toVector2();
         int minY = (int) (center.getY() - radiusY);
         int maxY = (int) (center.getY() + radiusY);
