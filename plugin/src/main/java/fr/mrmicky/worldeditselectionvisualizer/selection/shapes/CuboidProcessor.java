@@ -31,6 +31,7 @@ public class CuboidProcessor extends ShapeProcessor<CuboidRegion> {
         Vector3d max = adapter.getMaximumPoint().add(1, 1, 1);
         Vector3d origin = adapter.getCuboidPos1().add(0.5, 0.5, 0.5);
         int height = region.getHeight();
+        double secondaryDistance = config.secondary().getPointsDistance();
         double lineGap = config.secondary().getLinesGap();
 
         List<Vector3d> bottomCorners = Arrays.asList(
@@ -50,8 +51,8 @@ public class CuboidProcessor extends ShapeProcessor<CuboidRegion> {
                 Vector3d end = min.add(offset, 0, region.getLength());
                 Vector3d endTop = end.add(0, height, 0);
 
-                secondary.add(new Line(start, end, config.secondary()));
-                secondary.add(new Line(startTop, endTop, config.secondary()));
+                secondary.add(new Line(start, end, secondaryDistance));
+                secondary.add(new Line(startTop, endTop, secondaryDistance));
             }
         }
 

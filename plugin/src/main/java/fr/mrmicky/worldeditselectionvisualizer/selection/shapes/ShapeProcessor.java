@@ -32,6 +32,8 @@ public abstract class ShapeProcessor<R extends Region> {
                                          List<Vector3d> bottomCorners,
                                          int height,
                                          VisualizationConfig config) {
+        double primaryDistance = config.primary().getPointsDistance();
+        double secondaryDistance = config.secondary().getPointsDistance();
         double secondaryGap = config.secondary().getLinesGap();
 
         for (int i = 0; i < bottomCorners.size(); i++) {
@@ -40,9 +42,9 @@ public abstract class ShapeProcessor<R extends Region> {
             Vector3d topMin = bottomMin.add(0, height, 0);
             Vector3d topMax = bottomMax.add(0, height, 0);
 
-            primary.add(new Line(bottomMin, bottomMax, config.primary()));
-            primary.add(new Line(bottomMin, topMin, config.primary()));
-            primary.add(new Line(topMin, topMax, config.primary()));
+            primary.add(new Line(bottomMin, bottomMax, primaryDistance));
+            primary.add(new Line(bottomMin, topMin, primaryDistance));
+            primary.add(new Line(topMin, topMax, primaryDistance));
 
             if (secondaryGap <= 0) {
                 continue;
@@ -52,7 +54,7 @@ public abstract class ShapeProcessor<R extends Region> {
                 Vector3d linePointMin = bottomMin.add(0.0, offset, 0.0);
                 Vector3d linePointMax = bottomMax.add(0.0, offset, 0.0);
 
-                secondary.add(new Line(linePointMin, linePointMax, config.secondary()));
+                secondary.add(new Line(linePointMin, linePointMax, secondaryDistance));
             }
         }
     }

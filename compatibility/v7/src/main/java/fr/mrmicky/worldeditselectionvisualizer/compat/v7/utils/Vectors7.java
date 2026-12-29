@@ -24,8 +24,4 @@ public final class Vectors7 {
     public static Vector3 toVector3(Vector3d vector) {
         return Vector3.at(vector.getX(), vector.getY(), vector.getZ());
     }
-
-    public static BlockVector3 toBlockVector3(Vector3d vector) {
-        return BlockVector3.at(vector.getX(), vector.getY(), vector.getZ());
-    }
 }

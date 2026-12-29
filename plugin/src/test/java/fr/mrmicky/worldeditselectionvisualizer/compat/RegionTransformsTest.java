@@ -1,4 +1,4 @@
-package fr.mrmicky.worldeditselectionvisualizer.compat.v7.utils;
+package fr.mrmicky.worldeditselectionvisualizer.compat;
 
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.math.Vector2;
@@ -7,11 +7,12 @@ import com.sk89q.worldedit.math.transform.AffineTransform;
 import com.sk89q.worldedit.regions.CylinderRegion;
 import com.sk89q.worldedit.regions.EllipsoidRegion;
 import com.sk89q.worldedit.regions.Region;
+import fr.mrmicky.worldeditselectionvisualizer.compat.v7.utils.RegionTransforms7;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class RegionTransforms7Test {
+public class RegionTransformsTest {
 
     @Test
     void testRotateEllipsoid() {

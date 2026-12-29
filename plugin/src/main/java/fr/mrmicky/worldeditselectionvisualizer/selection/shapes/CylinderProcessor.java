@@ -2,7 +2,6 @@ package fr.mrmicky.worldeditselectionvisualizer.selection.shapes;
 
 import com.sk89q.worldedit.regions.CylinderRegion;
 import fr.mrmicky.worldeditselectionvisualizer.compat.RegionAdapter;
-import fr.mrmicky.worldeditselectionvisualizer.config.DisplayConfig;
 import fr.mrmicky.worldeditselectionvisualizer.config.VisualizationConfig;
 import fr.mrmicky.worldeditselectionvisualizer.geometry.Ellipse;
 import fr.mrmicky.worldeditselectionvisualizer.geometry.Line;
@@ -34,11 +33,13 @@ public class CylinderProcessor extends ShapeProcessor<CylinderRegion> {
         Vector3d bottomCenter = adapter.getCenter().withY(min.getY()).add(0.5, 0.0, 0.5);
         Vector3d topCenter = bottomCenter.withY(max.getY());
         Vector3d middleCenter = bottomCenter.add(0, region.getHeight() / 2.0, 0);
+        double primaryDistance = config.primary().getPointsDistance();
+        double secondaryDistance = config.secondary().getPointsDistance();
         List<Shape> primary = new ArrayList<>(14); // 2 + 3 * 4
         List<Shape> secondary = new ArrayList<>(12); // 3 * 4
 
-        primary.add(new Ellipse(bottomCenter, radius, config.primary()));
-        primary.add(new Ellipse(topCenter, radius, config.primary()));
+        primary.add(new Ellipse.Horizontal(bottomCenter, radius, primaryDistance));
+        primary.add(new Ellipse.Horizontal(topCenter, radius, primaryDistance));
 
         for (int i = 0; i < 8; i++) {
             double x = radius.getX() * Math.cos(i * INCREMENT);
@@ -48,11 +49,11 @@ public class CylinderProcessor extends ShapeProcessor<CylinderRegion> {
             Vector3d top = bottom.withY(topCenter.getY());
 
             List<Shape> lines = (i % 2 == 0) ? primary : secondary;
-            DisplayConfig localConfig = (i % 2 == 0) ? config.primary() : config.secondary();
+            double pointsDistance = (i % 2 == 0) ? primaryDistance : secondaryDistance;
 
-            lines.add(new Line(bottom, top, localConfig));
-            lines.add(new Line(bottom, bottomCenter, localConfig));
-            lines.add(new Line(top, topCenter, localConfig));
+            lines.add(new Line(bottom, top, pointsDistance));
+            lines.add(new Line(bottom, bottomCenter, pointsDistance));
+            lines.add(new Line(top, topCenter, pointsDistance));
         }
 
         return new SelectionPoints(primary, secondary, new Point(middleCenter));

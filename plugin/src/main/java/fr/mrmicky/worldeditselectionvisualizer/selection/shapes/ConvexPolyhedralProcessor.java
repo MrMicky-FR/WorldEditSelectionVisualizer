@@ -25,6 +25,7 @@ public class ConvexPolyhedralProcessor extends ShapeProcessor<ConvexPolyhedralRe
                                             VisualizationConfig config) {
         List<Vector3d[]> triangles = adapter.getConvexTriangles();
         List<Vector3d> vertices = adapter.getConvexVertices();
+        double primaryDistance = config.primary().getPointsDistance();
         List<Shape> primary = new ArrayList<>(triangles.size() * 3);
         Set<Edge> edges = new HashSet<>(triangles.size() * 3);
 
@@ -34,7 +35,7 @@ public class ConvexPolyhedralProcessor extends ShapeProcessor<ConvexPolyhedralRe
                 Vector3d b = triangle[(i + 1) % 3].add(0.5, 0.5, 0.5);
 
                 if (edges.add(new Edge(a, b))) {
-                    primary.add(new Line(a, b, config.primary()));
+                    primary.add(new Line(a, b, primaryDistance));
                 }
             }
         }

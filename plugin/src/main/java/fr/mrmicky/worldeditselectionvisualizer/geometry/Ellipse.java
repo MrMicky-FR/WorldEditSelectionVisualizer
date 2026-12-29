@@ -1,42 +1,54 @@
 package fr.mrmicky.worldeditselectionvisualizer.geometry;
 
-import fr.mrmicky.worldeditselectionvisualizer.config.DisplayConfig;
 import fr.mrmicky.worldeditselectionvisualizer.math.Vector3d;
 import org.jspecify.annotations.NullMarked;
-
-import java.util.Objects;
 
 @NullMarked
 public class Ellipse implements Shape {
 
     private static final double TWO_PI = 2 * Math.PI;
 
-    private final Vector3d center;
-    private final int points;
-    private final double[] x;
-    private final double[] z;
+    private final Vector3d[] points;
 
-    public Ellipse(Vector3d center, Vector3d radius, DisplayConfig config) {
-        this.center = Objects.requireNonNull(center, "center");
+    // The two axes must be perpendicular
+    private Ellipse(Vector3d center, Vector3d axisA, Vector3d axisB, double pointsDistance) {
+        double maxRadius = Math.max(axisA.length(), axisB.length());
 
-        double maxRadius = Math.max(radius.getX(), radius.getZ());
-        this.points = Math.abs((int) Math.round((maxRadius * TWO_PI) / config.getPointsDistance()));
-        double increment = TWO_PI / Math.max(1, this.points);
+        this.points = new Vector3d[(int) Math.round((maxRadius * TWO_PI) / pointsDistance)];
 
-        this.x = new double[this.points];
-        this.z = new double[this.points];
+        for (int i = 0; i < this.points.length; i++) {
+            double angle = i * TWO_PI / this.points.length;
 
-        for (int i = 0; i < this.points; i++) {
-            double angle = i * increment;
-            this.x[i] = center.getX() + Math.cos(angle) * radius.getX();
-            this.z[i] = center.getZ() + Math.sin(angle) * radius.getZ();
+            this.points[i] = center
+                    .add(axisA.multiply(Math.cos(angle)))
+                    .add(axisB.multiply(Math.sin(angle)));
         }
     }
 
     @Override
     public void render(Vector3d viewerOrigin, VectorRenderer renderer) {
-        for (int i = 0; i < this.points; i++) {
-            renderer.render(this.x[i], this.center.getY(), this.z[i]);
+        for (Vector3d point : this.points) {
+            renderer.render(point.getX(), point.getY(), point.getZ());
+        }
+    }
+
+    /**
+     * An ellipse on the X and Z axes, the Y radius is ignored.
+     */
+    public static class Horizontal extends Ellipse {
+
+        public Horizontal(Vector3d center, Vector3d radius, double pointsDistance) {
+            super(center, new Vector3d(radius.getX(), 0, 0), new Vector3d(0, 0, radius.getZ()), pointsDistance);
+        }
+    }
+
+    /**
+     * An ellipse on the Y axis and the horizontal direction given by the X and Z radius.
+     */
+    public static class Vertical extends Ellipse {
+
+        public Vertical(Vector3d center, Vector3d radius, double pointsDistance) {
+            super(center, radius.withY(0), new Vector3d(0, radius.getY(), 0), pointsDistance);
         }
     }
 }
